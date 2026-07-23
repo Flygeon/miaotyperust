@@ -558,7 +558,7 @@ mod windows {
                     },
                     ID_ABOUT => message(
                         hwnd,
-                        "喵尾巴 MiaoTyperust v3.1\n\n原制作者：LPHLM\nRust重构：Flygeon\nGitHub：https://github.com/Flygeon\n\n本程序仅在本地处理按键，不记录输入内容。",
+                        "喵尾巴 MiaoTyperust\n\n原制作者：LPHLM\nRust重构：Flygeon\nGitHub：https://github.com/Flygeon\n\n本程序仅在本地处理按键，不记录输入内容。",
                         "关于",
                         MB_OK | MB_ICONINFORMATION,
                     ),

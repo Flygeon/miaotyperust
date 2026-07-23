@@ -1,4 +1,4 @@
-# 喵尾巴 MiaoTyperust v3.1
+# 喵尾巴 MiaoTyperust
 
 基于Rust的重构版本
 
