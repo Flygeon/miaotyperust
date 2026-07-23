@@ -1,15 +1,15 @@
 [package]
 name = "miaotyper"
-version = "3.0.0"
+version = "3.1.0"
 edition = "2024"
 license = "AGPL-3.0-only"
-description = "A minimal Windows typing suffix tool"
+description = "A minimal cross-platform typing suffix tool"
 
 [[bin]]
 name = "MiaoTyper"
 path = "src/main.rs"
 
-[dependencies]
+[target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = [
     "Win32_Foundation",
     "Win32_Graphics_Gdi",
@@ -21,6 +21,25 @@ windows-sys = { version = "0.61", features = [
     "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",
 ] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk4 = { version = "0.10", default-features = false, features = ["v4_6"] }
+evdev = "0.13"
+
+[package.metadata.deb]
+name = "miaotyper"
+maintainer = "LPHLM"
+section = "utils"
+priority = "optional"
+depends = "$auto"
+assets = [
+    ["target/release/MiaoTyper", "usr/bin/miaotyper", "755"],
+    ["packaging/linux/io.github.lplhm.MiaoTyper.desktop", "usr/share/applications/io.github.lplhm.MiaoTyper.desktop", "644"],
+    ["packaging/linux/io.github.lplhm.MiaoTyper.svg", "usr/share/icons/hicolor/scalable/apps/io.github.lplhm.MiaoTyper.svg", "644"],
+    ["packaging/linux/70-miaotyper-input.rules", "usr/lib/udev/rules.d/70-miaotyper-input.rules", "644"],
+    ["README.md", "usr/share/doc/miaotyper/README.md", "644"],
+    ["LICENSE", "usr/share/doc/miaotyper/copyright", "644"],
+]
 
 [profile.release]
 codegen-units = 1

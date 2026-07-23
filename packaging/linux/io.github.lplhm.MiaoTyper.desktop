@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MiaoTyper
+Name[zh_CN]=喵尾巴
+Comment=Automatically add a suffix while typing
+Exec=miaotyper
+Icon=io.github.lplhm.MiaoTyper
+Terminal=false
+Categories=Utility;Accessibility;
